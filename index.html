@@ -426,7 +426,7 @@
 
     /* Portal Box */
     .portal-box {
-      padding: 58px 26px;
+      padding: 46px 26px;
       text-align: center;
       border-color: rgba(255, 94, 26, 0.4);
     }
@@ -454,7 +454,7 @@
     .portal-box p { color: var(--text-muted); max-width: 550px; margin: 0 auto 24px; }
 
     .portal-chips {
-      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
     }
     .chip {
       padding: 7px 14px;
@@ -534,15 +534,15 @@
         <div class="college-tag">Sagar Institute of Research and Technology Presents</div>
         <div class="status-badge">
           <span class="brand-dot" style="width:8px;height:8px;"></span>
-          Registrations Opening Soon
+          Registrations Open
         </div>
         <h1>SIRT BATTLEGROUNDS <span>2K27</span></h1>
         <p class="hero-sub">
           Official Free Fire 4v4 Squad Tournament on the classic Bermuda map. Realistic esports rules, tactical squad fights, and campus glory.
         </p>
         <div class="hero-cta">
-          <a href="https://wa.me/918059996212?text=Hi!%20Please%20notify%20me%20when%20SIRT%20BATTLEGROUNDS%202K27%20registrations%20open." target="_blank" class="btn-primary">
-            Notify on WhatsApp
+          <a href="#register" class="btn-primary">
+            Register Your Squad
           </a>
           <a href="#rules" class="btn-secondary">View Rulebook</a>
         </div>
@@ -638,22 +638,41 @@
       </div>
     </section>
 
-    <!-- Coming Soon Portal -->
+    <!-- Registration & Confirmation Portal -->
     <section id="register" class="container" style="padding-top: 16px;">
-      <div class="card-3d portal-box tilt">
-        <div class="lock-icon">🔒</div>
-        <h3>Registration & Payment Portal <span style="color: var(--accent-hot);">Coming Soon</span></h3>
+      <div class="card-3d portal-box">
+        <div class="lock-icon">🎮</div>
+        <h3>Registration & Payment <span style="color: var(--accent-hot);">Confirmation</span></h3>
         <p>
-          Squad registrations and the ₹200 UPI payment scanner will go live shortly. Keep your 4-player roster ready with accurate In-Game Names (IGN) and UIDs.
+          Pay ₹200 via UPI and enter your details below to receive an instant confirmation email and send your payment screenshot on WhatsApp.
         </p>
         <div class="portal-chips">
           <span class="chip">Entry: ₹200 / Squad</span>
-          <span class="chip">UPI Scanner Ready Soon</span>
+          <span class="chip">Auto Email Confirmation</span>
           <span class="chip">Limited Slots</span>
         </div>
-        <a href="https://wa.me/918059996212?text=Hi!%20My%20squad%20wants%20early%20updates%20for%20SIRT%20BATTLEGROUNDS%202K27." target="_blank" class="btn-primary">
-          Message Coordinator on WhatsApp
-        </a>
+
+        <!-- Quick UTR + Email Registration Box -->
+        <div style="background: rgba(18, 22, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 24px; max-width: 420px; margin: 16px auto 0; text-align: left;">
+          <h4 style="color: #ff5e1a; margin-bottom: 14px; font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; text-transform: uppercase;">Confirm Your Slot (₹200)</h4>
+          
+          <label style="color: #9aa4b4; font-size: 0.85rem;">Team / Captain Name</label>
+          <input id="regName" type="text" placeholder="Enter Team or Captain Name" 
+            style="width: 100%; padding: 11px; margin: 6px 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #07080a; color: #f4f6fa; font-size: 0.95rem;" />
+
+          <label style="color: #9aa4b4; font-size: 0.85rem;">Email Address (for confirmation)</label>
+          <input id="regEmail" type="email" placeholder="example@gmail.com" 
+            style="width: 100%; padding: 11px; margin: 6px 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #07080a; color: #f4f6fa; font-size: 0.95rem;" />
+          
+          <label style="color: #9aa4b4; font-size: 0.85rem;">12-Digit UPI UTR / Transaction ID</label>
+          <input id="regUTR" type="text" placeholder="e.g. 436123456789" 
+            style="width: 100%; padding: 11px; margin: 6px 0 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #07080a; color: #f4f6fa; font-size: 0.95rem;" />
+          
+          <button id="submitBtn" onclick="sendRegistration()" 
+            style="width: 100%; padding: 13px; background: linear-gradient(135deg, #ff7029, #d43b06); color: #fff; font-family: 'Chakra Petch', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;">
+            Submit &amp; Get Email + WhatsApp
+          </button>
+        </div>
       </div>
     </section>
 
@@ -693,7 +712,50 @@
     </footer>
   </div>
 
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
+    emailjs.init("taxF5vL_U3M-ZsbWe");
+
+    function sendRegistration() {
+      var name = document.getElementById("regName").value.trim();
+      var email = document.getElementById("regEmail").value.trim();
+      var utr = document.getElementById("regUTR").value.trim();
+      var btn = document.getElementById("submitBtn");
+
+      if (!name || !email || !utr) {
+        alert("Please fill Name, Email, and 12-digit UTR number!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Sending confirmation...";
+
+      var phone = "918059996212";
+      var message = "Hello! I have paid ₹200 for SIRT BATTLEGROUNDS 2K27.%0A"
+        + "*Team/Captain Name:* " + encodeURIComponent(name) + "%0A"
+        + "*Email:* " + encodeURIComponent(email) + "%0A"
+        + "*UPI UTR ID:* " + encodeURIComponent(utr) + "%0A"
+        + "(Attaching payment screenshot below)";
+
+      emailjs.send("service_jpgt5xi", "template_p7z79im", {
+        user_name: name,
+        user_email: email,
+        user_utr: utr
+      }).then(function() {
+        alert("Confirmation email sent! Now send your screenshot on WhatsApp.");
+        window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+        btn.disabled = false;
+        btn.innerText = "Submit & Get Email + WhatsApp";
+      }, function(error) {
+        console.error("EmailJS Error:", error);
+        alert("Email could not be sent right now. Opening WhatsApp directly.");
+        window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+        btn.disabled = false;
+        btn.innerText = "Submit & Get Email + WhatsApp";
+      });
+    }
+
     // Tab Switcher
     function switchTab(panelId, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
